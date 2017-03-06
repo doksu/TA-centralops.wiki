@@ -58,7 +58,7 @@ Version 1.0.3 of TA-centralops fixes the following issues:
 
 ##### Known issues
 
-- https://github.com/doksu/TA-centralops/issues/2
+- None
 
 #### Disclaimer
 
