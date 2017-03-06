@@ -54,7 +54,7 @@ Version 1.0.x of TA-centralops is compatible with:
 
 Version 1.0.3 of TA-centralops fixes the following issues:
 
-- None
+- https://github.com/doksu/TA-centralops/issues/2
 
 ##### Known issues
 
