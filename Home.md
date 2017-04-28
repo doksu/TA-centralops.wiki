@@ -10,6 +10,7 @@ Enrich search events in-line with normalised whois information from CentralOps' 
 
 - Features
 - Release notes
+- Open Source Components
 - Disclaimer
 - Support and resources
 
@@ -17,6 +18,7 @@ Enrich search events in-line with normalised whois information from CentralOps' 
 
 - Requirements
 - Installation
+- Upgrade
 - Configuration
 
 ### USAGE
@@ -42,7 +44,7 @@ Enrich search events in-line with normalised whois information from CentralOps' 
 
 ##### About this release
 
-Version 1.0.x of TA-centralops is compatible with:
+Version 1.1.x of TA-centralops is compatible with:
 
 | Splunk Enterprise versions | 6.4+ |
 | --- | --- |
@@ -52,13 +54,21 @@ Version 1.0.x of TA-centralops is compatible with:
 
 ##### Fixed issues
 
+Version 1.1.0 of TA-centralops fixes the following issues:
+
+- None
+
 Version 1.0.3 of TA-centralops fixes the following issues:
 
 - https://github.com/doksu/TA-centralops/issues/2
 
 ##### Known issues
 
-- None
+- https://github.com/doksu/TA-centralops/issues/3
+
+### Open Source Components
+
+This app contains Open Source libraries (Apache License - Version 2.0) from the Splunk Software Development Kit for Python (https://github.com/splunk/splunk-sdk-python).
 
 #### Disclaimer
 
@@ -86,6 +96,10 @@ To function properly, TA-centralops requires the following software:
 
 Install this app on your search head/s as you would with any other app, then restart Splunk.
 
+### Upgrade
+
+If upgrading from v1.0.x to v1.1.x, please be aware that the Whois dashboard's token has changed from 'domain' to 'query' to better reflect the variable's contents, which can now be either a domain or an ip address. For this reason, if you've previously created a local/workflow_actions.conf stanza to override the default 'link.uri' value, it will need to be changed to use the new GET variable. N.B. Changes to workflow actions require a Splunk restart before they are applied.
+
 ### Configuration
 
 Under the app menu, click 'Manage Apps'. Find the TA-centralops app and click 'Set up'.
@@ -97,9 +111,9 @@ If not using Enterprise Security, either create a 'whois' index or change the su
 You may prefer the workflow action to open the 'Whois' dashboard in the Enterprise Security app rather than the default 'Search' app. To do so, create the file TA-centralops/local/workflow_actions.conf with the following contents:
 
     [centralopswhois]
-    link.uri = /app/SplunkEnterpriseSecuritySuite/centralopswhois_view?form.domain=$@field_value$
+    link.uri = /app/SplunkEnterpriseSecuritySuite/centralopswhois_view?form.query=$@field_value$
 
-N.B. Splunk must be restarted for this change to take effect.
+N.B. Splunk must be restarted and the Incident Review dashboard reopened for this change to take effect.
 
 To add the 'Whois' dashboard to the Enterprise Security menu, click 'Configure' -> 'General' -> 'Navigation', then drag 'Whois' from the 'Unused Reports' list on the left-hand side to the location desired in the menu.
 
